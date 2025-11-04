@@ -1,0 +1,117 @@
+.insights-section {
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  margin-bottom: 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+@media (max-width: 768px) {
+  .insights-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+.summary-panel {
+  background: #f8f8f8;
+  padding: 1.5rem;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.score-display {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.score-item {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.score-item h4 {
+  color: #333;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.score-value {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #222;
+}
+
+.summary-content {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.chart-panel {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.chart-container {
+  width: 100%;
+  height: 300px;
+  position: relative;
+}
+
+.insights-section h3,
+.insights-section p,
+.insights-section strong,
+.insights-section span {
+  color: #222222 !important;
+  text-shadow: none !important;
+}
+
+.insights-section .score-item {
+  background: #f8f8f8 !important;
+  border: 1px solid #eee;
+  color: #222222 !important;
+}
+
+.insights-section .alignment-score,
+.insights-section .readiness-level {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #222222 !important;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.insights-chart {
+  background: #ffffff !important;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  margin-top: 1rem;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.insights-content {
+  color: #222222 !important;
+  line-height: 1.6;
+}

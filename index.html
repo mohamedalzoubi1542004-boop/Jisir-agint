@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="JISR.AI - Bridge your educational skills with market demands">
+    <!-- Prevent any form of caching -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>JISR.AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="src/app/components/insights.css">
+    <link rel="stylesheet" href="src/app/components/scores.css">
+    <link rel="stylesheet" href="src/app/components/insights-layout.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">JISR.AI©</div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <div class="headline-container">
+                    <h1>Education Meets Market.</h1>
+                    <h2>JISR your skills with real market data.</h2>
+                </div>
+            </div>
+            
+            <form id="analysisForm" class="analysis-form" autocomplete="on" novalidate>
+                <!-- Loading Spinner -->
+                <div id="loadingSpinner" class="loading-spinner hidden">
+                    <div class="spinner"></div>
+                    <p>Analyzing your data...</p>
+                </div>
+                
+                <div class="form-group">
+                    <label for="university" class="visually-hidden">University</label>
+                    <input type="text" id="university" name="university" placeholder="University" required
+                           autocomplete="organization" spellcheck="true">
+                </div>
+                <div class="form-group">
+                    <label for="major" class="visually-hidden">Major</label>
+                    <input type="text" id="major" name="major" placeholder="Major" required
+                           list="common-majors">
+                    <datalist id="common-majors">
+                        <option value="Computer Science">
+                        <option value="Software Engineering">
+                        <option value="Information Technology">
+                        <option value="Computer Engineering">
+                        <option value="Data Science">
+                    </datalist>
+                </div>
+                <div class="form-group">
+                    <label for="graduationYear" class="visually-hidden">Graduation Year</label>
+                    <select id="graduationYear" name="graduationYear" required>
+                        <option value="">Graduation Year</option>
+                        <script>
+                            const currentYear = new Date().getFullYear();
+                            for(let year = currentYear; year <= currentYear + 6; year++) {
+                                document.write(`<option value="${year}">${year}</option>`);
+                            }
+                        </script>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="targetCareer" class="visually-hidden">Target Career</label>
+                    <input type="text" id="targetCareer" name="targetCareer" placeholder="Target Career" required
+                           list="common-careers">
+                    <datalist id="common-careers">
+                        <option value="Software Developer">
+                        <option value="Data Scientist">
+                        <option value="Cloud Engineer">
+                        <option value="DevOps Engineer">
+                        <option value="Full Stack Developer">
+                    </datalist>
+                </div>
+                <div class="form-group">
+                    <label for="language" class="visually-hidden">Preferred Language</label>
+                    <select id="language" name="language" required>
+                        <option value="">Select Language</option>
+                        <option value="en">English</option>
+                        <option value="ar">العربية</option>
+                    </select>
+                </div>
+                <button type="submit" class="cta-button" id="submitButton">
+                    <span class="button-text">Analyze My Market Fit</span>
+                    <span class="loading-text hidden">
+                        Analyzing your data<span class="dot-animation">...</span>
+                    </span>
+                </button>
+            </form>
+
+            <div id="results" class="results hidden">
+                <!-- Success Message Container -->
+                <div id="successMessage" class="success-message hidden">
+                    <p>✅ Analysis completed successfully!</p>
+                </div>
+
+                <section id="marketSkills" class="result-section">
+                    <h3>📊 Market Skills</h3>
+                    <div class="table-container"></div>
+                </section>
+
+                <section id="gapAnalysis" class="result-section">
+                    <h3>⚙️ Gap Analysis</h3>
+                    <div class="table-container"></div>
+                </section>
+
+                <section id="insights" class="result-section">
+                    <h3>💡 Insights</h3>
+                    <div class="insights-section">
+                        <div class="summary-panel">
+                            <div class="score-display">
+                                <div class="score-item">
+                                    <h4>Overall Alignment</h4>
+                                    <div class="score-value" id="alignmentScore">--%</div>
+                                </div>
+                                <div class="score-item">
+                                    <h4>Market Readiness</h4>
+                                    <div class="score-value" id="readinessLevel">--</div>
+                                </div>
+                            </div>
+                            <div id="insightsSummary" class="summary-content">
+                                <!-- Summary content will be inserted here -->
+                            </div>
+                        </div>
+                        <div class="chart-panel">
+                            <div class="chart-container">
+                                <canvas id="insightsChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="recommendedCourses" class="result-section">
+                    <h3>📚 Recommended Courses</h3>
+                    <div class="courses-container">
+                        <!-- Courses will be inserted here -->
+                    </div>
+                </section>
+
+                <section id="upskillingPlan" class="result-section">
+                    <h3>🎯 Upskilling Plan</h3>
+                    <div class="weeks-container">
+                        <div class="weeks-row"></div>
+                    </div>
+                </section>
+
+                <footer class="meta-info">
+                    <div id="metaDetails"></div>
+                    <div class="footer-buttons">
+                        <button id="tryAgain" class="secondary-button">Try Again</button>
+                        <button id="exportPdf" class="export-button" disabled>📄 Export Report (PDF)</button>
+                    </div>
+                </footer>
+            </div>
+
+            <div id="errorMessage" class="error-message hidden">
+                <p>An error occurred. Please try again.</p>
+                <button id="dismissError" class="secondary-button">Dismiss</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Load dependencies before our script -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js" defer></script>
+</body>
+</html>
